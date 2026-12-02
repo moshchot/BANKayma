@@ -42,5 +42,11 @@
         <t t-value="'/my/invoices?filterby=invoices'" position="attributes">
             <attribute name="t-value">'/my/invoices'</attribute>
         </t>
+        <xpath
+            expr="//t[@t-call='portal.portal_docs_entry']/t[@t-set='url' and @t-value=&quot;'/my/invoices?filterby=bills'&quot;]/.."
+            position="attributes"
+        >
+            <attribute name="groups">!bankayma_base.group_vendor</attribute>
+        </xpath>
     </template>
 </odoo>
