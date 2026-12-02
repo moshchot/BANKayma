@@ -9,6 +9,17 @@
         <field name="arch" type="xml">
             <form position="inside">
                 <sheet>
+                    <field
+                        name="image_1920"
+                        widget="image"
+                        class="oe_avatar"
+                        options='{"preview_image": "avatar_128"}'
+                    />
+                    <div name="bankayma_header" class="oe_title mb-4">
+                        <label for="name" />
+                        <h1 />
+                        <label for="code" />
+                    </div>
                     <group name="bankayma_top" />
                     <notebook>
                         <page
@@ -31,7 +42,26 @@
                     groups="bankayma_base.group_org_manager,bankayma_base.group_full"
                 />
             </field>
-            <field name="name" position="after">
+            <xpath
+                expr="//div[@name='bankayma_header']/label[@for='code']"
+                position="after"
+            >
+                <xpath
+                    expr="//group[@name='main_group']//field[@name='code']"
+                    position="move"
+                />
+                <xpath
+                    expr="//group[@name='main_group']//field[@name='code']"
+                    position="move"
+                />
+            </xpath>
+            <xpath expr="//div[@name='bankayma_header']/h1" position="inside">
+                <xpath
+                    expr="//group[@name='main_group']//field[@name='name']"
+                    position="move"
+                />
+            </xpath>
+            <field name="active" position="before">
                 <field name="parent_id" />
                 <field name="category_id" />
                 <field name="tag_ids" widget="many2many_tags" />
@@ -42,15 +72,15 @@
             <group name="bankayma_top" position="inside">
                 <group name="main_group" position="move" />
                 <group name="address">
-                    <field name="street" readonly="False" />
-                    <field name="street2" readonly="False" />
-                    <field name="zip" readonly="False" />
-                    <field name="city" readonly="False" />
-                    <field name="country_id" readonly="False" />
-                    <field name="phone" widget="phone" readonly="False" />
-                    <field name="mobile" widget="phone" readonly="False" />
-                    <field name="email" widget="email" readonly="False" />
-                    <field name="website" widget="url" readonly="False" />
+                    <field name="street" />
+                    <field name="street2" />
+                    <field name="zip" />
+                    <field name="city" />
+                    <field name="country_id" />
+                    <field name="phone" widget="phone" />
+                    <field name="mobile" widget="phone" />
+                    <field name="email" widget="email" />
+                    <field name="website" widget="url" />
                 </group>
             </group>
             <page name="operating_unit_switch_color" position="inside">

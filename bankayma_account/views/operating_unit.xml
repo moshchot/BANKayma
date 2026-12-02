@@ -3,7 +3,7 @@
         <field name="inherit_id" ref="bankayma_base.view_operating_unit_form_manager" />
         <field name="model">operating.unit</field>
         <field name="arch" type="xml">
-            <field name="code" position="after">
+            <field name="active" position="before">
                 <field
                     name="bankayma_overhead_percentage"
                     groups="bankayma_base.group_org_manager"

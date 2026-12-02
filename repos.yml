@@ -247,6 +247,8 @@ web:
     - oca refs/pull/3511/head
     # web_ir_actions_act_window_page
     - oca refs/pull/3683/head
+    # background for html fields in web_theme_classic
+    - oca refs/pull/3840/head
   remotes:
     oca: https://github.com/OCA/web.git
 website-cms:
