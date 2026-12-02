@@ -461,6 +461,16 @@ class AccountMove(models.Model):
             ]
         return result
 
+    @api.model
+    def _add_missing_default_values(self, values):
+        remove_inter_ou_line_ids = False
+        if "inter_ou_line_ids" not in values:
+            remove_inter_ou_line_ids = True
+        values = super()._add_missing_default_values(values)
+        if remove_inter_ou_line_ids:
+            values.pop("inter_ou_line_ids", False)
+        return values
+
     @api.model_create_multi
     def create(self, vals_list):
         """
