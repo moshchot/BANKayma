@@ -27,3 +27,4 @@ def migrate(env, version=None):
         ou.bankayma_from_company_id=pp.bankayma_website_sale_company_id_bk_pre_v18
         """
     )
+    env["delivery.carrier"].search([]).website_published = True

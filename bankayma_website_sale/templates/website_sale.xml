@@ -120,6 +120,9 @@
                 col-form-label {{'label-optional' if not address_required else ''}}
             </attribute>
         </label>
+        <input name="required_fields" position="attributes">
+            <attribute name="t-att-value">'name'</attribute>
+        </input>
     </template>
     <template
         id="dynamic_filter_template_product_product_add_to_cart"

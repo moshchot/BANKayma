@@ -1,6 +1,6 @@
 # Copyright 2025 Hunki Enterprises BV
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
-from odoo.http import request
+from odoo.http import request, route
 
 from odoo.addons.bankayma_website.controllers.main import ProjectsController
 from odoo.addons.website_sale.controllers import main
@@ -63,22 +63,29 @@ class WebsiteSale(main.WebsiteSale):
             partner.company_id = False
         return partner_id
 
-    def _get_mandatory_fields_billing(self, country_id=False):
+    def _get_mandatory_address_fields(self, country_sudo):
         return self._bankayma_skip_checkout_address_required_fields(
-            super()._get_mandatory_fields_billing(country_id=country_id)
-        )
-
-    def _get_mandatory_fields_shipping(self, country_id=False):
-        return self._bankayma_skip_checkout_address_required_fields(
-            super()._get_mandatory_fields_shipping(country_id=country_id)
+            super()._get_mandatory_address_fields(country_sudo)
         )
 
     def _bankayma_skip_checkout_address_required_fields(self, required_fields):
         order = request.website.sale_get_order()
         if not order._bankayma_checkout_address_required():
-            return [
-                field_name
-                for field_name in required_fields
-                if field_name not in ("street", "city", "country_id", "zip")
-            ]
+            return set(
+                [
+                    field_name
+                    for field_name in required_fields
+                    if field_name not in ("street", "city", "country_id", "zip")
+                ]
+            )
         return required_fields
+
+    @route()
+    def shop_country_info(self, *args, **kwargs):
+        result = super().shop_country_info(*args, **kwargs)
+        result["required_fields"] = (
+            self._bankayma_skip_checkout_address_required_fields(
+                result["required_fields"]
+            )
+        )
+        return result
