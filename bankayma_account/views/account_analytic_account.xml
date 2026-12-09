@@ -26,7 +26,7 @@
         <field name="inherit_id" ref="analytic.view_account_analytic_account_list" />
         <field name="arch" type="xml">
             <field name="plan_id" position="before">
-                <field name="operating_unit_ids" />
+                <field name="operating_unit_ids" widget="many2many_tags" />
             </field>
         </field>
     </record>
