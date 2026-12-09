@@ -21,4 +21,13 @@
             </field>
         </field>
     </record>
+    <record id="view_account_analytic_account_list" model="ir.ui.view">
+        <field name="model">account.analytic.account</field>
+        <field name="inherit_id" ref="analytic.view_account_analytic_account_list" />
+        <field name="arch" type="xml">
+            <field name="plan_id" position="before">
+                <field name="operating_unit_ids" />
+            </field>
+        </field>
+    </record>
 </odoo>
