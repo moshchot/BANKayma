@@ -6,11 +6,16 @@
                 <field name="move_id" />
                 <field name="date" />
                 <field name="operating_unit_id" />
-                <field name="price_total" />
-                <field name="analytic_distribution" />
+                <field name="price_total" sum="Sum" />
+                <field
+                    name="analytic_distribution"
+                    widget="analytic_distribution"
+                    string="Tag"
+                />
                 <field name="account_id" />
                 <field name="product_id" />
                 <field name="name" />
+                <field name="currency_id" invisible="True" />
             </list>
         </field>
     </record>

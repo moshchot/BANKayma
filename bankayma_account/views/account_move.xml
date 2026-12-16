@@ -416,7 +416,7 @@
                     string="Inter OU"
                     invisible="not context.get('bankayma_internal_move')"
                 >
-                    <field name="inter_ou_line_ids">
+                    <field name="inter_ou_line_ids" readonly="state != 'draft'">
                         <list editable="bottom">
                             <field name="name" required="True" />
                             <field

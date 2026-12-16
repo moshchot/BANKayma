@@ -112,7 +112,7 @@
         <field name="view_id" ref="view_account_move_line_list_internal" />
         <field name="search_view_id" ref="view_account_move_line_filter_internal" />
         <field name="domain">
-            ['|', '|', '|', ('journal_id.overhead_company_id', '!=', False), ('journal_id.intercompany_sale_company_id', '!=', False), ('journal_id.intercompany_purchase_company_id', '!=', False), ('journal_id.inter_ou_company_id', '!=', False)]
+            ['&amp;', ('operating_unit_id', 'in', [False] + context.get('allowed_ou_ids', [])), '|', '|', '|', ('journal_id.overhead_company_id', '!=', False), ('journal_id.intercompany_sale_company_id', '!=', False), ('journal_id.intercompany_purchase_company_id', '!=', False), ('journal_id.inter_ou_company_id', '!=', False)]
         </field>
         <field name="context">
             {'bankayma_internal_move': True, 'default_move_type': 'entry', 'group_by': ['bankayma_inter_ou_grouping'], 'bankayma_force_operating_unit_id': False, 'default_inter_ou_line_ids': [(0, 0, {})]}
