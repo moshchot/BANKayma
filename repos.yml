@@ -110,7 +110,7 @@ e-commerce:
     oca: https://github.com/OCA/e-commerce.git
 event-repo:
   defaults:
-    depth: 100
+    depth: 500
   merges:
     - oca 18.0
     # website_event_filter_city is already merged
