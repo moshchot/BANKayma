@@ -108,6 +108,7 @@ class TestBankaymaAccount(TransactionCase):
                     }
                 )
                 .id,
+                "operating_unit_id": False,
             }
         )
 
@@ -238,11 +239,11 @@ class TestBankaymaAccount(TransactionCase):
         self.assertEqual(
             move.journal_id, self.env.ref("bankayma_account.journal_inter_ou")
         )
-        self.assertEqual(
+        self.assertItemsEqual(
             move.line_ids.mapped("bankayma_inter_ou_grouping"), ("draft", "draft")
         )
         move.request_validation()
-        self.assertEqual(
+        self.assertItemsEqual(
             move.line_ids.mapped("bankayma_inter_ou_grouping"), ("expected", "expected")
         )
 
@@ -421,6 +422,7 @@ class TestBankaymaAccount(TransactionCase):
             {
                 "name": "testaccount",
                 "plan_id": plan.id,
+                "operating_unit_id": False,
             }
         )
         invoice.invoice_line_ids.analytic_distribution = {str(account.id): 100}

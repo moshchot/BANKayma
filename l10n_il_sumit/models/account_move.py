@@ -2,6 +2,8 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl-3.0)
 
 
+from markupsafe import Markup
+
 from odoo import _, fields, models
 
 
@@ -75,11 +77,13 @@ class AccountMove(models.Model):
                 }
             )
             self.message_post(
-                body=_(
-                    "Sumit document: "
-                    '<a href="%(DocumentDownloadURL)s">%(DocumentNumber)s</a>'
+                body=Markup(
+                    _(
+                        "Sumit document: "
+                        '<a href="%(DocumentDownloadURL)s">%(DocumentNumber)s</a>'
+                    )
+                    % result
                 )
-                % result
             )
 
         return super()._invoice_paid_hook()
