@@ -21,6 +21,16 @@ class ResCompany(models.Model):
                 "company_ids": [(4, this.id) for this in result],
             }
         )
+        system_users = (
+            self.env.ref("base.public_user")
+            + self.env.ref("base.user_admin")
+            + self.env["website"].search([]).user_id
+        )
+        system_users.write(
+            {
+                "company_ids": [(4, this.id) for this in result],
+            }
+        )
         return result
 
     def unlink(self):
