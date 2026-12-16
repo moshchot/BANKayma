@@ -2,10 +2,8 @@
   defaults:
     depth: 1000
   merges:
-    - oca 26d6cf079da31f33d46b9c7aa4c8bb1ecace32e0
+    - oca 101e3ae65a3931445e31a234e49cd4fabaef6459
     - hbrunn 16.0-res.users-context_get-disable-prefetch-ocb
-    # CVE-2026-130029
-    - oca refs/pull/1378/head
   remotes:
     hbrunn: https://github.com/hbrunn/OCB.git
     oca: https://github.com/OCA/OCB.git
