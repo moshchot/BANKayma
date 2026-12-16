@@ -238,9 +238,13 @@ class TestBankaymaAccount(TransactionCase):
         self.assertEqual(
             move.journal_id, self.env.ref("bankayma_account.journal_inter_ou")
         )
-        self.assertEqual(move.bankayma_intercompany_grouping, "draft")
+        self.assertEqual(
+            move.line_ids.mapped("bankayma_inter_ou_grouping"), ("draft", "draft")
+        )
         move.request_validation()
-        self.assertEqual(move.bankayma_intercompany_grouping, "expected")
+        self.assertEqual(
+            move.line_ids.mapped("bankayma_inter_ou_grouping"), ("expected", "expected")
+        )
 
         move_as_child2 = move.with_user(self.user_child2).with_ou(self.child2)
         self.assertTrue(move_as_child2.can_review)
