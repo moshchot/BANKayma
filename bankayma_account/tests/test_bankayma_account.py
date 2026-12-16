@@ -108,7 +108,7 @@ class TestBankaymaAccount(TransactionCase):
                     }
                 )
                 .id,
-                "operating_unit_id": False,
+                "operating_unit_ids": False,
             }
         )
 
@@ -422,7 +422,7 @@ class TestBankaymaAccount(TransactionCase):
             {
                 "name": "testaccount",
                 "plan_id": plan.id,
-                "operating_unit_id": False,
+                "operating_unit_ids": False,
             }
         )
         invoice.invoice_line_ids.analytic_distribution = {str(account.id): 100}
