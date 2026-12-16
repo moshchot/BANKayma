@@ -252,6 +252,7 @@ web:
     - oca 701a980e7ab785f3372fd4e26cf285bab1baab0e
     - hbrunn 16.0-web_dashboard_open_action-701a980e7ab7
     - hbrunn 16.0-web_ir_actions_act_window_page-701a980e7ab7
+    - hbrunn 16.0-web_select_all_companies-toggle-companies
   remotes:
     oca: https://github.com/OCA/web.git
     hbrunn: https://github.com/hbrunn/web.git
