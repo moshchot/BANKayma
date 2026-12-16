@@ -179,9 +179,14 @@ class AccountMoveLine(models.Model):
 
     def _to_sumit_vals(self):
         result = super()._to_sumit_vals()
+        entity = (
+            self.operating_unit_id
+            or self.move_id.operating_unit_id
+            or self.move_id.company_id
+        )
         result["Description"] = self.name
         result["Item"]["Name"] = (
-            f"[{self.account_id.code}] {self.move_id.company_id.name}: "
+            f"[{self.account_id.code}] {entity.name}: "
             f"{self.product_id.name or self.name}"
         )
         return result
