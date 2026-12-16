@@ -75,6 +75,7 @@
         "views/account_invoice_report.xml",
         "views/account_journal.xml",
         "views/account_move.xml",
+        "views/account_move_line.xml",
         "views/account_tax_group.xml",
         "views/contract_contract.xml",
         "views/product_template.xml",
@@ -99,6 +100,7 @@
         "web.assets_backend": [
             "bankayma_account/static/src/*.xml",
             "bankayma_account/static/src/account_payment_field.esm.js",
+            "bankayma_account/static/src/AccountMoveLineInternal.esm.js",
         ],
         "web.assets_frontend": [
             "bankayma_account/static/src/portal.esm.js",

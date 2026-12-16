@@ -1,0 +1,26 @@
+<odoo>
+    <record id="view_account_move_line_list_internal" model="ir.ui.view">
+        <field name="model">account.move.line</field>
+        <field name="arch" type="xml">
+            <list js_class="account_move_line_internal_list" delete="false">
+                <field name="move_id" />
+                <field name="date" />
+                <field name="operating_unit_id" />
+                <field name="price_total" />
+                <field name="analytic_distribution" />
+                <field name="account_id" />
+                <field name="product_id" />
+                <field name="name" />
+            </list>
+        </field>
+    </record>
+    <record id="view_account_move_line_filter_internal" model="ir.ui.view">
+        <field name="model">account.move.line</field>
+        <field name="inherit_id" ref="account.view_account_move_line_filter" />
+        <field name="mode">primary</field>
+        <field name="priority">999</field>
+        <field name="arch" type="xml">
+            <searchpanel position="replace" />
+        </field>
+    </record>
+</odoo>

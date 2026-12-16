@@ -107,15 +107,15 @@
     >
         <field name="name">Internal</field>
         <field name="path">bankayma-internal</field>
-        <field name="res_model">account.move</field>
-        <field name="view_mode">list,kanban,pivot,form</field>
-        <field name="view_id" ref="account.view_out_invoice_tree" />
-        <field name="search_view_id" ref="account.view_account_invoice_filter" />
+        <field name="res_model">account.move.line</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_account_move_line_list_internal" />
+        <field name="search_view_id" ref="view_account_move_line_filter_internal" />
         <field name="domain">
             ['|', '|', '|', ('journal_id.overhead_company_id', '!=', False), ('journal_id.intercompany_sale_company_id', '!=', False), ('journal_id.intercompany_purchase_company_id', '!=', False), ('journal_id.inter_ou_company_id', '!=', False)]
         </field>
         <field name="context">
-            {'bankayma_internal_move': True, 'default_move_type': 'entry', 'group_by': ['bankayma_intercompany_grouping'], 'bankayma_force_operating_unit_id': False, 'default_inter_ou_line_ids': [(0, 0, {})]}
+            {'bankayma_internal_move': True, 'default_move_type': 'entry', 'group_by': ['bankayma_inter_ou_grouping'], 'bankayma_force_operating_unit_id': False, 'default_inter_ou_line_ids': [(0, 0, {})]}
         </field>
     </record>
 

@@ -17,7 +17,6 @@ from odoo.tools.translate import code_translations
 
 from odoo.addons.account.models.account_move import PAYMENT_STATE_SELECTION
 from odoo.addons.bankayma_base import fields as bankayma_base_fields
-from odoo.addons.operating_unit_switcher import fields as ou_fields
 
 VALIDATED_STATE_SELECTION = [
     ("0_draft", "Draft"),
@@ -84,20 +83,6 @@ class AccountMove(models.Model):
         store=True,
         default="1_needs_validation",
         compute="_compute_validated_state",
-        compute_sudo=True,
-    )
-    bankayma_intercompany_grouping = ou_fields.Selection(
-        [
-            ("draft", "Draft"),
-            ("to_confirm", "To confirm"),
-            ("expected", "Expected"),
-            ("paid_out", "Paid (out)"),
-            ("paid_in", "Paid (in)"),
-            ("done", "Paid"),
-        ],
-        store=True,
-        default={"0": "draft"},
-        compute="_compute_bankayma_intercompany_grouping",
         compute_sudo=True,
     )
     bankayma_payment_state = fields.Selection(
@@ -312,30 +297,6 @@ class AccountMove(models.Model):
                 if bool(this.sudo().review_ids)
                 else "0_draft"
             )
-
-    @api.depends("review_ids.status", "payment_state", "state")
-    def _compute_bankayma_intercompany_grouping(self):
-        for this in self:
-            default_value = (
-                "done"
-                if this.state == "posted"
-                else "to_confirm"
-                if this.state == "posted" and this.move_type == "in_invoice"
-                else "expected"
-                if bool(this.sudo().review_ids)
-                or this.state == "posted"
-                and this.move_type == "out_invoice"
-                else "draft"
-            )
-            vals = {
-                0: default_value,
-            }
-            if this.state == "posted":
-                if this.inter_ou_source_id:
-                    vals[this.inter_ou_source_id.id] = "paid_out"
-                if this.inter_ou_target_id:
-                    vals[this.inter_ou_target_id.id] = "paid_in"
-            this.bankayma_intercompany_grouping = vals
 
     @api.depends()
     def _compute_payment_state(self):

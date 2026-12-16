@@ -4,6 +4,8 @@
 from odoo import api, fields, models
 from odoo.tools.safe_eval import const_eval
 
+from odoo.addons.operating_unit_switcher import fields as ou_fields
+
 
 class AccountMoveLine(models.Model):
     _inherit = "account.move.line"
@@ -23,6 +25,20 @@ class AccountMoveLine(models.Model):
         string="Analytic Plan",
     )
     bankayma_edit_buffer = fields.Json(compute="_compute_bankayma_edit_buffer")
+    bankayma_inter_ou_grouping = ou_fields.Selection(
+        [
+            ("draft", "Draft"),
+            ("to_confirm", "To confirm"),
+            ("expected", "Expected"),
+            ("paid_out", "Paid (out)"),
+            ("paid_in", "Paid (in)"),
+            ("done", "Paid"),
+        ],
+        store=True,
+        default={"0": "draft"},
+        compute="_compute_bankayma_inter_ou_grouping",
+        compute_sudo=True,
+    )
 
     def _compute_name(self):
         """
@@ -120,6 +136,31 @@ class AccountMoveLine(models.Model):
             else:
                 this.bankayma_analytic_account_id = False
                 this.bankayma_analytic_plan_id = False
+
+    @api.depends("move_id.review_ids.status", "move_id.payment_state", "move_id.state")
+    def _compute_bankayma_inter_ou_grouping(self):
+        for this in self:
+            default_value = (
+                "done"
+                if this.move_id.state == "posted"
+                else "to_confirm"
+                if this.move_id.state == "posted"
+                and this.move_id.move_type == "in_invoice"
+                else "expected"
+                if bool(this.sudo().move_id.review_ids)
+                or this.move_id.state == "posted"
+                and this.move_id.move_type == "out_invoice"
+                else "draft"
+            )
+            vals = {
+                0: default_value,
+            }
+            if this.move_id.state == "posted":
+                if this.operating_unit_id.id == this.move_id.inter_ou_source_id.id:
+                    vals[this.move_id.inter_ou_source_id.id] = "paid_out"
+                if this.operating_unit_id.id == this.move_id.inter_ou_target_id.id:
+                    vals[this.move_id.inter_ou_target_id.id] = "paid_in"
+            this.bankayma_inter_ou_grouping = vals
 
     def _export_rows(self, fields, *, _is_toplevel_call=True):
         result = super()._export_rows(fields, _is_toplevel_call=_is_toplevel_call)
