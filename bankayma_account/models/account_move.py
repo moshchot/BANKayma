@@ -764,9 +764,6 @@ class AccountMove(models.Model):
                 this.request_validation_check_fpos()
 
         self.invalidate_recordset(["review_ids"])
-        self.env.add_to_compute(self._fields["validated_state"], self)
-        self.env.add_to_compute(self._fields["bankayma_intercompany_grouping"], self)
-        self._recompute_recordset(["validated_state", "bankayma_intercompany_grouping"])
         return result
 
     def request_validation_check_fpos(self):
